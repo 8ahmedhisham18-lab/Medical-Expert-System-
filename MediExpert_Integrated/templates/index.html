@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5fbff">
+  <title>ميدي إكسبرت — حياة أفضل، صحة أفضل</title>
+  <style>
+    :root {
+      --navy: #102f68;
+      --blue: #1479b8;
+      --teal: #08aaa8;
+      --pale: #e8f9fc;
+      --text: #284d7d;
+      --muted: #6683a8;
+      --line: #dcecf8;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      direction: rtl;
+      text-align: right;
+      margin: 0;
+      color: var(--navy);
+      font-family: Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg, #f7fcff 0%, #fff 55%, #effaff 100%);
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: auto; }
+    header {
+      min-height: 86px; display: flex; align-items: center; justify-content: space-between;
+      gap: 22px; border-bottom: 1px solid #e5f0f8; background: rgba(255,255,255,.8);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 230px; }
+    .logo {
+      width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center;
+      background: linear-gradient(145deg, #1599cb, #06b6ad); color: white; font-size: 27px;
+      font-weight: 800; box-shadow: 0 8px 20px #12a7bd25;
+    }
+    .brand-name { font-size: 27px; font-weight: 800; letter-spacing: 0; }
+    .brand-name span { color: var(--teal); }
+    .brand-sub { color: var(--muted); font-size: 11px; margin-top: 3px; }
+    nav { display: flex; align-items: center; gap: clamp(14px, 2.7vw, 36px); color: #183b70; font-size: 14px; }
+    nav a:hover { color: var(--teal); }
+    .language { border: 1px solid #b8d7ef; border-radius: 18px; padding: 11px 15px; background: white; font-weight: 700; }
+    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; padding: 40px 0 30px; min-height: 490px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; border-radius: 30px; padding: 10px 17px; background: #ddf8fc; color: #087fa7; font-size: 14px; font-weight: 700; }
+    h1 { font-size: clamp(42px, 5.3vw, 70px); line-height: 1.04; letter-spacing: 0; margin: 22px 0 18px; }
+    h1 span { color: var(--teal); display: block; }
+    .intro { max-width: 540px; color: #3d6190; font-size: 18px; line-height: 1.65; margin: 0 0 22px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 15px; border: 0; border-radius: 30px; padding: 15px 28px; background: linear-gradient(90deg, #08aaa8, #0a9fbd); color: white; font-size: 17px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 22px #0ba6b51e; transition: transform .15s, box-shadow .15s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 25px #0ba6b530; }
+    .trust { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 28px; color: #4d7098; font-size: 12px; }
+    .trust span { display: flex; align-items: center; gap: 8px; }
+    .trust b { color: var(--teal); font-size: 20px; }
+    .art { min-width: 0; position: relative; }
+    .art:before { content: ""; position: absolute; inset: 7% 3% 1%; background: radial-gradient(circle at 48% 42%, #bdf3f8 0, #e4fbff 52%, transparent 73%); border-radius: 48% 52% 42% 58%; }
+    .art img { position: relative; display: block; width: 100%; max-height: 440px; object-fit: contain;  }
+    .categories { padding: 10px 0 30px; }
+    h2 { font-size: 24px; margin: 0 0 7px; letter-spacing: 0; }
+    .sub { color: var(--muted); margin: 0 0 22px; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .card { text-align: right; padding: 20px; border: 1px solid var(--line); border-radius: 17px; background: rgba(255,255,255,.85); box-shadow: 0 5px 16px #1a5a8710; cursor: pointer; transition: transform .16s, border-color .16s; }
+    .card:hover { transform: translateY(-3px); border-color: #9ddde8; }
+    .emoji { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: #e3f6ff; font-size: 29px; margin-bottom: 12px; }
+    .card h3 { font-size: 16px; margin: 0 0 7px; }
+    .card p { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 0; }
+    .assessment { display: none; margin: 10px 0 35px; border: 1px solid var(--line); border-radius: 20px; background: white; padding: 24px; box-shadow: 0 10px 30px #174c7510; }
+    .assessment.show { display: block; }
+    .assessment h2 { margin-bottom: 8px; }
+    .assessment p { color: var(--text); line-height: 1.6; }
+    .question { margin: 20px 0; padding: 18px; background: #f5fbff; border-radius: 14px; }
+    .choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .choice { padding: 10px 16px; border: 1px solid #c8dfef; border-radius: 12px; background: white; cursor: pointer; color: var(--navy); }
+    .choice.selected { background: #dff8f7; border-color: var(--teal); }
+    .notice { font-size: 12px; color: #5d7ca0; background: #f1f8ff; padding: 13px 15px; border-radius: 12px; margin-top: 18px; line-height: 1.55; }
+    footer { border-top: 1px solid #e2eef8; background: #f1f9ff; padding: 18px 0; color: #5e7da2; font-size: 12px; }
+    .foot { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 850px) {
+      nav { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 32px; }
+      .art { grid-row: 1; max-width: 500px; margin: auto; }
+      .art img { max-height: 330px; }
+      .hero-copy { grid-row: 2; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      h1 { letter-spacing: 0; }
+    }
+    @media (max-width: 500px) {
+      .wrap { width: min(100% - 28px, 1180px); }
+      header { min-height: 72px; }
+      .brand { min-width: 0; gap: 8px; }
+      .logo { width: 40px; height: 40px; font-size: 22px; }
+      .brand-name { font-size: 22px; }
+      .brand-sub { font-size: 9px; }
+      .language { padding: 9px 10px; font-size: 12px; }
+      .hero { gap: 5px; }
+      .intro { font-size: 16px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { display: grid; grid-template-columns: 55px 1fr; column-gap: 12px; align-items: center; }
+      .emoji { grid-row: span 2; margin: 0; }
+    }
+  
+    #symptom-list .choice { text-align:right; min-height:48px; border:1px solid #cbdde4; background:#fff; color:#163b4a; border-radius:12px; padding:12px; cursor:pointer; }
+    #symptom-list .choice.selected { border-color:#167d8d; background:#e8f6f6; box-shadow:0 0 0 2px #167d8d20; }
+    .engine-result { background:#fff; border:1px solid #d7e5e9; border-radius:14px; padding:16px; margin:12px 0; text-align:right; }
+    .engine-result h3 { margin:0 0 8px; color:#164b60; }
+    .result-tag { display:inline-block; margin:4px 4px 4px 0; padding:4px 9px; border-radius:999px; background:#eaf5f6; color:#14566a; font-size:.9rem; }
+    .engine-alert { border:1px solid #c84b45; background:#fff0ef; border-radius:12px; padding:14px; margin:12px 0; }
+    .engine-safety { border:1px solid #c6ded0; background:#f0f8f3; border-radius:12px; padding:14px; margin-top:14px; }
+    #load-status { color:#536b76; }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%">
+      <a class="brand" href="#" aria-label="الصفحة الرئيسية لميدي إكسبرت">
+        <div class="logo">♥</div>
+        <div><div class="brand-name">ميدي<span>إكسبرت</span></div><div class="brand-sub">نظام خبير للمساعدة في التقييم الطبي</div></div>
+      </a>
+      <nav aria-label="التنقل الرئيسي">
+        <a href="#">الرئيسية</a><a href="#about">عن المشروع</a><a href="#how">كيف يعمل</a><a href="#categories">الأقسام</a><a href="#contact">تواصل</a>
+      </nav>
+      <button class="language" type="button" onclick="alert('الواجهة العربية هي اللغة الأساسية في هذه النسخة.')">◎ &nbsp; عربي⌄</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="about">
+      <div class="hero-copy">
+        <div class="eyebrow">✦ &nbsp; معرفة طبية وقواعد ذكية</div>
+        <h1>حياة أفضل،<span>صحة أفضل</span></h1>
+        <p class="intro">يساعدك ميدي إكسبرت على فهم الحالات الصحية المحتملة بناءً على الأعراض، باستخدام معلومات طبية منظمة وقواعد استدلال واضحة.</p>
+        <button class="btn" onclick="startAssessment()">ابدأ التقييم <span aria-hidden="true">←</span></button>
+        <div class="trust">
+          <span><b>♧</b> معلومات طبية موثوقة</span>
+          <span><b>✧</b> قواعد واضحة</span>
+          <span><b>♡</b> نحو صحة أفضل</span>
+        </div>
+      </div>
+      <div class="art">
+        <img src="/static/assets/doctor-illustration.jpg" alt="طبيب كرتوني ودود يرفع إبهامه علامة إيجابية">
+      </div>
+    </section>
+
+    <section class="wrap categories" id="categories">
+      <h2>استكشف حسب التخصص</h2>
+      <p class="sub">اختر قسمًا للبدء في استعراض الأعراض بشكل تعليمي.</p>
+      <div class="cards">
+        <button class="card" onclick="chooseCategory('الصدر والجهاز التنفسي')"><div class="emoji">🫁</div><h3>الصدر والجهاز التنفسي</h3><p>الكحة والحمى وأعراض التنفس وغيرها.</p></button>
+        <button class="card" onclick="chooseCategory('الجهاز الهضمي')"><div class="emoji">🫃</div><h3>الجهاز الهضمي</h3><p>ألم المعدة والحموضة والغثيان وغيرها.</p></button>
+        <button class="card" onclick="chooseCategory('الكبد والمرارة')"><div class="emoji">🟣</div><h3>الكبد والمرارة</h3><p>أعراض الكبد ومشكلات المرارة والهضم.</p></button>
+        <button class="card" onclick="chooseCategory('الباطنة والغدد')"><div class="emoji">🩸</div><h3>الباطنة والغدد</h3><p>السكري والغدة الدرقية والأنيميا وغيرها.</p></button>
+      </div>
+    </section>
+
+    <section class="wrap assessment" id="assessment" aria-live="polite">
+      <h2 id="assessment-title">ابدأ التقييم التعليمي</h2>
+      <p id="assessment-intro">اختار الأعراض الموجودة عندك، وبعدها اضغط «حلّل الأعراض». سيستخدم الموقع محرك الاستدلال وقاعدة المعرفة.</p>
+      <div class="question">
+        <label for="symptom-search"><strong>ابحث عن عرض</strong></label>
+        <input id="symptom-search" type="search" placeholder="اكتب اسم العرض للبحث..." style="display:block;width:100%;padding:12px;border:1px solid #cbd8df;border-radius:10px;margin:10px 0;font:inherit">
+        <p id="load-status" role="status">جاري تحميل الأعراض من قاعدة المعرفة...</p>
+        <div class="choices" id="symptom-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px"></div>
+        <p id="selected-count">لم يتم اختيار أعراض.</p>
+      </div>
+      <button class="btn" id="evaluate-btn" type="button">حلّل الأعراض ←</button>
+      <button class="btn" id="clear-btn" type="button" style="background:#e7eff3;color:#163b4a;margin-right:8px">مسح الاختيارات</button>
+      <div id="results" style="margin-top:24px"></div>
+      <div class="notice">تنبيه: هذا نظام تعليمي وليس تشخيصًا طبيًا. لا تعتمد على نتائجه لاتخاذ قرار علاجي. عند وجود صعوبة شديدة في التنفس أو ألم شديد/مستمر بالصدر أو فقدان الوعي أو أعراض خطيرة مفاجئة، اطلب الرعاية الطبية العاجلة.</div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap foot">
+      <span>ⓘ لأغراض تعليمية ومساندة فقط، ولا يغني عن استشارة الطبيب المختص.</span>
+      <span>صحة أفضل &nbsp; • &nbsp; معرفة &nbsp; • &nbsp; مستقبل أكثر إشراقًا</span>
+    </div>
+  </footer>
+
+  <script>
+    let allSymptoms = [];
+    let selectedSymptoms = new Set();
+    const listEl = document.getElementById('symptom-list');
+    const searchEl = document.getElementById('symptom-search');
+    const statusEl = document.getElementById('load-status');
+    const countEl = document.getElementById('selected-count');
+    const resultsEl = document.getElementById('results');
+
+    function startAssessment() {
+      document.getElementById('assessment-title').textContent = 'ابدأ التقييم التعليمي';
+      document.getElementById('assessment').classList.add('show');
+      document.getElementById('assessment').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+    function chooseCategory(category) {
+      startAssessment();
+      document.getElementById('assessment-title').textContent = category;
+      // تصنيفات الواجهة وصفية؛ قائمة الأعراض الكاملة تظهر لأن تصنيفات قاعدة المعرفة أكثر تفصيلًا.
+      statusEl.textContent = 'اختر الأعراض من القائمة أدناه. تظهر جميع أعراض قاعدة المعرفة لتجنب إخفاء عرض بسبب اختلاف اسم القسم.';
+      searchEl.focus();
+    }
+    function updateCount() {
+      countEl.textContent = selectedSymptoms.size ? `عدد الأعراض المختارة: ${selectedSymptoms.size}` : 'لم يتم اختيار أعراض.';
+    }
+    function renderSymptoms() {
+      const query = searchEl.value.trim().toLocaleLowerCase('ar');
+      listEl.innerHTML = '';
+      const filtered = allSymptoms.filter(s => s.toLocaleLowerCase('ar').includes(query));
+      if (!filtered.length) { listEl.textContent = 'لا توجد أعراض مطابقة للبحث.'; return; }
+      filtered.forEach(symptom => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'choice' + (selectedSymptoms.has(symptom) ? ' selected' : '');
+        button.textContent = (selectedSymptoms.has(symptom) ? '✓  ' : '') + symptom;
+        button.setAttribute('aria-pressed', selectedSymptoms.has(symptom) ? 'true' : 'false');
+        button.addEventListener('click', () => {
+          if (selectedSymptoms.has(symptom)) selectedSymptoms.delete(symptom);
+          else selectedSymptoms.add(symptom);
+          renderSymptoms(); updateCount();
+        });
+        listEl.appendChild(button);
+      });
+    }
+    async function loadSymptoms() {
+      try {
+        const response = await fetch('/api/symptoms');
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'تعذر تحميل الأعراض');
+        allSymptoms = data.symptoms || [];
+        statusEl.textContent = `تم تحميل ${allSymptoms.length} عرضًا من قاعدة المعرفة.`;
+        renderSymptoms();
+      } catch (error) {
+        statusEl.textContent = 'تعذر الاتصال ببرنامج Python. افتح الموقع من http://127.0.0.1:5000 بعد تشغيل app.py، ولا تفتح ملف HTML مباشرة.';
+      }
+    }
+    function addText(parent, tag, text, className) {
+      const el = document.createElement(tag); el.textContent = text;
+      if (className) el.className = className;
+      parent.appendChild(el); return el;
+    }
+    function renderResults(data) {
+      resultsEl.innerHTML = '';
+      if (data.urgent_alert) addText(resultsEl, 'div', 'تنبيه سلامة: الأعراض المختارة قد تحتاج تقييمًا عاجلًا. لا تعتمد على النظام لتحديد درجة الخطورة؛ اطلب الرعاية الطبية العاجلة عند الأعراض الشديدة أو المفاجئة.', 'engine-alert');
+      addText(resultsEl, 'p', data.result_message || 'اكتمل التقييم.');
+      if (!data.results || !data.results.length) {
+        addText(resultsEl, 'p', 'لم تظهر مطابقة مباشرة في قاعدة المعرفة. هذا لا يستبعد وجود مشكلة صحية.');
+      } else {
+        data.results.forEach(item => {
+          const card = document.createElement('article'); card.className = 'engine-result';
+          addText(card, 'h3', item.name || 'حالة');
+          addText(card, 'p', 'القسم: ' + (item.category || 'عام'));
+          addText(card, 'strong', 'الأعراض المتطابقة:');
+          const tags = document.createElement('div');
+          (item.matched_symptoms || []).forEach(s => addText(tags, 'span', s, 'result-tag'));
+          card.appendChild(tags);
+          if (item.reason) addText(card, 'p', 'سبب ظهور النتيجة: ' + item.reason);
+          if (item.supporting_clues && item.supporting_clues.length) addText(card, 'p', 'معلومات قد تساعد في التمييز: ' + item.supporting_clues.join('، '));
+          if (item.other_symptoms_listed_for_condition && item.other_symptoms_listed_for_condition.length) addText(card, 'p', 'أعراض أخرى مذكورة للحالة: ' + item.other_symptoms_listed_for_condition.join('، '));
+          if (item.note) addText(card, 'p', item.note);
+          resultsEl.appendChild(card);
+        });
+      }
+      addText(resultsEl, 'p', data.safety_message || 'النتائج تثقيفية فقط وليست تشخيصًا.', 'engine-safety');
+    }
+    document.getElementById('evaluate-btn').addEventListener('click', async () => {
+      if (!selectedSymptoms.size) { statusEl.textContent = 'اختار عرضًا واحدًا على الأقل الأول.'; return; }
+      const btn = document.getElementById('evaluate-btn'); btn.disabled = true; btn.textContent = 'جاري التحليل...';
+      try {
+        const response = await fetch('/api/evaluate', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({symptoms:[...selectedSymptoms]}) });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'حدث خطأ أثناء تحليل الأعراض.');
+        renderResults(data);
+      } catch (error) { resultsEl.innerHTML = ''; addText(resultsEl, 'p', error.message || 'تعذر الاتصال بمحرك الاستدلال.'); }
+      finally { btn.disabled = false; btn.textContent = 'حلّل الأعراض ←'; }
+    });
+    document.getElementById('clear-btn').addEventListener('click', () => { selectedSymptoms.clear(); renderSymptoms(); updateCount(); resultsEl.innerHTML = ''; });
+    searchEl.addEventListener('input', renderSymptoms);
+    loadSymptoms();
+  </script>
+</body>
+</html>
